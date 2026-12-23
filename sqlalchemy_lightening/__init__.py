@@ -9,15 +9,16 @@ __all__ = [
 ]
 
 
-from classproperties import classproperty
 from collections.abc import KeysView, ValuesView
+
+from classproperties import classproperty
 from sqlalchemy.orm import declared_attr
 from stringcase import snakecase
 
 import sqlalchemy_lightening.query
 
+from .relationship import backref, relationship
 from .result_list import ResultList
-from .relationship import relationship, backref
 
 
 class LighteningBase(object):

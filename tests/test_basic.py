@@ -2,8 +2,8 @@
 
 import unittest
 
-from sqlalchemy.orm.query import Query
 from sqlalchemy import Column, String
+from sqlalchemy.orm.query import Query
 
 from tests.support import BaseModel, TestBase
 

@@ -1,7 +1,12 @@
 import logging
 
 from sqlalchemy import event
-from sqlalchemy.orm import RelationshipProperty, Session, foreign, object_session
+from sqlalchemy.orm import (
+    RelationshipProperty,
+    Session,
+    foreign,
+    object_session,
+)
 from sqlalchemy.sql.schema import Column, Index
 from sqlalchemy.types import Integer, String
 

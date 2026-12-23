@@ -1,15 +1,12 @@
+import logging
 import unittest
 
-import logging
 logging.basicConfig()
 
-from sqlalchemy import create_engine
-from sqlalchemy import Column, Integer
-from sqlalchemy.orm import as_declarative
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import Column, Integer, create_engine
+from sqlalchemy.orm import as_declarative, sessionmaker
 
 from sqlalchemy_lightening import LighteningBase
-
 
 __all__ = [
     'BaseModel',

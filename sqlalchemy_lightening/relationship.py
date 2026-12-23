@@ -1,13 +1,12 @@
 import logging
-import sqlalchemy.orm
 
+import sqlalchemy.orm
 from sqlalchemy import event
 from sqlalchemy.exc import NoForeignKeysError
-from sqlalchemy.orm import foreign, RelationshipProperty
+from sqlalchemy.orm import RelationshipProperty, foreign
 from sqlalchemy.orm.base import instance_dict
 
 from .result_list import ResultList
-
 
 logger = logging.getLogger(__name__)
 
