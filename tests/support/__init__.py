@@ -6,7 +6,7 @@ logging.basicConfig()
 from sqlalchemy import Column, Integer, create_engine
 from sqlalchemy.orm import as_declarative, sessionmaker
 
-from sqlalchemy_lightening import LighteningBase
+from sql_lightning.sqlalchemy import LightningBase
 
 __all__ = [
     'BaseModel',
@@ -15,7 +15,7 @@ __all__ = [
 
 
 @as_declarative()
-class BaseModel(LighteningBase):
+class BaseModel(LightningBase):
     id = Column(Integer, primary_key=True)
 
 
@@ -36,7 +36,7 @@ class TestBase(unittest.TestCase):
         BaseModel.metadata.create_all(engine)
 
         self.session = Session()
-        LighteningBase.query_class = self.session.query
+        LightningBase.query_class = self.session.query
 
         self.seed()
         self.session.commit()
@@ -54,5 +54,5 @@ class TestBase(unittest.TestCase):
 
 # wire things up in case of manual testing
 session = Session()
-LighteningBase.query_class = session.query
+LightningBase.query_class = session.query
 BaseModel.metadata.create_all(engine)

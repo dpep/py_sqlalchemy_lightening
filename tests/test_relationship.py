@@ -5,7 +5,7 @@ import unittest
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm.interfaces import MANYTOONE, ONETOMANY
 
-from sqlalchemy_lightening import relationship
+from sql_lightning.sqlalchemy import relationship
 from tests.support import BaseModel, TestBase
 
 

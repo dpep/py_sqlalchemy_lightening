@@ -6,7 +6,7 @@ from sqlalchemy.exc import NoForeignKeysError
 from sqlalchemy.orm import RelationshipProperty, foreign
 from sqlalchemy.orm.base import instance_dict
 
-from .result_list import ResultList
+from ..result_list import ResultList
 
 logger = logging.getLogger(__name__)
 

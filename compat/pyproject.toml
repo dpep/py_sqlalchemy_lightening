@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools >= 61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlalchemy_lightening"
+version = "0.8.0"
+authors = [{name = "Daniel Pepper"}]
+description = "renamed to sql_lightning"
+classifiers = [
+  "Development Status :: 7 - Inactive",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+requires-python = ">= 3.12"
+dependencies = [
+  "sql_lightning[sqlalchemy] >= 0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/dpep/sqlalchemy_lightening_py"

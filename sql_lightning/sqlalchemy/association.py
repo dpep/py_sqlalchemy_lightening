@@ -10,9 +10,9 @@ from sqlalchemy.orm import (
 from sqlalchemy.sql.schema import Column, Index
 from sqlalchemy.types import Integer, String
 
-from . import LighteningBase
+from ..result_list import ResultList
+from . import LightningBase
 from .relationship import resolve_argument, set_join_arg
-from .result_list import ResultList
 
 logger = logging.getLogger(__name__)
 
@@ -226,7 +226,7 @@ class AssociationProperty(RelationshipProperty):
 
 
 
-class AssociationBase(LighteningBase):
+class AssociationBase(LightningBase):
     __tablename__ = 'sal_association'
 
 
