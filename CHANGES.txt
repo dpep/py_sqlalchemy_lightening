@@ -1,3 +1,7 @@
+Unreleased
+    BREAKING CHANGE: renamed to sql_lightning.  install sql_lightning[sqlalchemy] and import LightningBase from sql_lightning.sqlalchemy
+    sqlalchemy_lightening keeps working, with a deprecation warning
+    Django support: install sql_lightning[django] and import LightningBase from sql_lightning.django
 v0.7.0, 2026-06-14
     SQLAlchemy 2.0 support
     deleting a parent now cascades through its associations (recursively)

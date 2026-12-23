@@ -10,8 +10,8 @@ from sql_lightning.sqlalchemy import association
 
 
 class PackagingTest(unittest.TestCase):
-    def assertNotLoaded(self, module, unwanted):
-        code = f'import sys, {module}; sys.exit({unwanted!r} in sys.modules)'
+    def assertNotLoaded(self, module, unwanted, setup=''):
+        code = f'{setup}\nimport sys, {module}; sys.exit({unwanted!r} in sys.modules)'
         subprocess.run([ sys.executable, '-c', code ], check=True)
 
 
@@ -19,6 +19,12 @@ class PackagingTest(unittest.TestCase):
         self.assertNotLoaded('sql_lightning', 'sqlalchemy')
         self.assertNotLoaded('sql_lightning', 'django')
         self.assertNotLoaded('sql_lightning.sqlalchemy', 'django')
+        self.assertNotLoaded(
+            'sql_lightning.django',
+            'sqlalchemy',
+            setup='from django.conf import settings; settings.configure(); '
+                'import django; django.setup()',
+        )
 
 
     def test_former_name(self):

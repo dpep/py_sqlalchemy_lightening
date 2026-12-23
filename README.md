@@ -1,11 +1,12 @@
-SQLAlchemy Lightening
+SQL Lightning
 ===
-Making SQLAlchemy great again
+Ergonomic queries for SQLAlchemy and Django
 
 
 #### Install
 ```bash
-pip install sqlalchemy_lightening
+pip install sql_lightning[sqlalchemy]
+pip install sql_lightning[django]
 ```
 
 
@@ -29,24 +30,26 @@ Person.where(Person.id != 1, name='dpepper')
 # standard utilities
 Person.all
 Person.first
+Person.count
 
-# standard SQLAlchemy query
-Person.query
+# extract values
+Person.all.pluck('name')
+Person.all.rekey('id', 'name')
 ```
 
 
-##  Example Setup
+## SQLAlchemy
 ```python
 from sqlalchemy import Column, Integer, String, create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-from sqlalchemy_lightening import LighteningBase
+from sql_lightning.sqlalchemy import LightningBase
 
 
 # create base sqlalchemy model
 Base = declarative_base()
 
-# extend LighteningBase mixin
-class Person(LighteningBase, Base):
+# extend LightningBase mixin
+class Person(LightningBase, Base):
     id = Column(Integer, primary_key=True)
     name = Column(String(250))
 
@@ -56,12 +59,40 @@ session = sessionmaker(bind=engine)()
 Base.metadata.create_all(engine)
 
 # wire things up
-LighteningBase.query_class = session.query
+LightningBase.query_class = session.query
 
 # good to go
-Person.winning
+Person.all
+
+# standard SQLAlchemy query
+Person.query
 ```
 
 
+## Django
+```python
+from django.db import models
+from sql_lightning.django import LightningBase
+
+
+class Person(LightningBase):
+    name = models.CharField(max_length=250)
+
+
+# good to go
+Person.all
+
+# standard Django manager
+Person.objects
+```
+
+- `where()` returns a regular `QuerySet` and also accepts `Q` objects
+- `Person.name != 'dpepper'` skips rows with a null name, as in SQL. `~Q(name='dpepper')` and `exclude()` include them.
+- `save()` and `delete()` write immediately
+- build a custom `objects` manager from `LightningQuerySet`, eg. `MyManager.from_queryset(LightningQuerySet)()`
+- compare only the queried model's own fields. For related ones, use `where(food__name='taco')`.
+- a field that shares a name with a method, eg. `count`, replaces it. Use `Person.objects.count()` instead.
+
+
 ----
-[![installs](https://img.shields.io/pypi/dm/sqlalchemy_lightening.svg?label=installs)](https://pypi.org/project/sqlalchemy_lightening)
+[![installs](https://img.shields.io/pypi/dm/sql_lightning.svg?label=installs)](https://pypi.org/project/sql_lightning)

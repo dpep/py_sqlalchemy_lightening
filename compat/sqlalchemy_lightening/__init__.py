@@ -5,7 +5,13 @@ import warnings
 
 from sql_lightning import __version__, result_list
 from sql_lightning.sqlalchemy import LightningBase as LighteningBase
-from sql_lightning.sqlalchemy import association, backref, query, relationship
+from sql_lightning.sqlalchemy import (
+    ResultList,
+    association,
+    backref,
+    query,
+    relationship,
+)
 
 __all__ = [
     'LighteningBase',
