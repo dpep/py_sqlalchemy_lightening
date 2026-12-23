@@ -5,9 +5,12 @@ import unittest
 from sqlalchemy import *
 from sqlalchemy.orm.interfaces import MANYTOMANY
 
+from sqlalchemy_lightening.association import (
+    Association,
+    association,
+    init_assocs,
+)
 from tests.support import BaseModel, TestBase
-from sqlalchemy_lightening.association import association, init_assocs, Association
-
 
 init_assocs(BaseModel)
 

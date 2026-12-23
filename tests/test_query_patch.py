@@ -2,7 +2,7 @@
 
 import unittest
 
-from sqlalchemy import Column, String, Float
+from sqlalchemy import Column, Float, String
 from sqlalchemy.orm.query import Query
 
 from tests.support import BaseModel, TestBase
