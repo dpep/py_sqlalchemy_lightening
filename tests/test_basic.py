@@ -179,6 +179,15 @@ class BasicTest(TestBase):
         )
 
 
+    def test_where_not_equal_excludes_nulls(self):
+        Person().save()
+
+        self.assertEqual(
+            [ jp ],
+            Person.where(Person.name != 'dpepper').all()
+        )
+
+
     def test_limit(self):
         self.assertEqual(
             [ dp ],
