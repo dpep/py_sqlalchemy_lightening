@@ -3,10 +3,10 @@ requires = ["setuptools >= 61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sqlalchemy_lightening"
+name = "sql_lightning"
 authors = [{name = "Daniel Pepper"}]
 dynamic = ["version"]
-description = "making SQLAlchemy great again"
+description = "ergonomic queries for SQLAlchemy and Django"
 readme = "README.md"
 license = {file = "LICENSE.txt"}
 classifiers = [
@@ -16,17 +16,23 @@ classifiers = [
   "Topic :: Utilities",
 ]
 requires-python = ">= 3.12"
-keywords = ["sqlalchemy"]
+keywords = ["sqlalchemy", "django", "orm"]
 dependencies = [
   "classproperties >= 0.2",
   "pluckit >= 0.6",
   "rekey >= 1.2",
-  "sqlalchemy >= 2",
-  "stringcase >= 1.2",
 ]
 
 [project.optional-dependencies]
+sqlalchemy = [
+  "sqlalchemy >= 2",
+  "stringcase >= 1.2",
+]
+django = [
+  "django >= 5.2",
+]
 test = [
+  "sql_lightning[sqlalchemy,django]",
   "pytest >= 8.2",
 ]
 lint = [
@@ -37,4 +43,10 @@ lint = [
 Homepage = "https://github.com/dpep/sqlalchemy_lightening_py"
 
 [tool.setuptools.dynamic]
-version = {attr = "sqlalchemy_lightening.__version__"}
+version = {attr = "sql_lightning.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["sql_lightning*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["compat"]

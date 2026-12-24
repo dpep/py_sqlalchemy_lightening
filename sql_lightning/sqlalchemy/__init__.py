@@ -1,9 +1,5 @@
-__author__ = 'dpepper'
-__version__ = '0.7.0'
-
-
 __all__ = [
-  'LighteningBase',
+  'LightningBase',
   'relationship',
   'backref',
 ]
@@ -15,13 +11,13 @@ from classproperties import classproperty
 from sqlalchemy.orm import declared_attr
 from stringcase import snakecase
 
-import sqlalchemy_lightening.query
+import sql_lightning.sqlalchemy.query
 
+from ..result_list import ResultList
 from .relationship import backref, relationship
-from .result_list import ResultList
 
 
-class LighteningBase(object):
+class LightningBase(object):
   @declared_attr
   def __tablename__(cls):
     '''generate a default table name, based on class name'''
@@ -30,7 +26,7 @@ class LighteningBase(object):
 
   @classproperty
   def query_class(cls):
-    '''Override, eg. LighteningBase.query_class = db.session.query'''
+    '''Override, eg. LightningBase.query_class = db.session.query'''
     pass
 
 

@@ -2,7 +2,7 @@ from pluckit import pluck
 from rekey import rekey
 from sqlalchemy.orm.query import Query
 
-from .result_list import ResultList
+from ..result_list import ResultList
 
 # monkey patch SQLAlchemy Query object
 Query.pluck = lambda self, handle: pluck(self, handle)

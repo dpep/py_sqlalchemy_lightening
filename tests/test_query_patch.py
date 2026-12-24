@@ -50,7 +50,7 @@ class QueryPatchTest(TestBase):
         )
 
 
-    def test_pluck_lightening(self):
+    def test_pluck_lightning(self):
         self.assertEqual(
             ['dpepper', 'josh'],
             Student.all.pluck('name')
@@ -97,7 +97,7 @@ class QueryPatchTest(TestBase):
         )
 
 
-    def test_rekey_lightening(self):
+    def test_rekey_lightning(self):
         self.assertEqual(
             { 1 : 'dpepper', 2 : 'josh' },
             Student.all.rekey('id', 'name')

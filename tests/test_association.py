@@ -5,7 +5,7 @@ import unittest
 from sqlalchemy import *
 from sqlalchemy.orm.interfaces import MANYTOMANY
 
-from sqlalchemy_lightening.association import (
+from sql_lightning.sqlalchemy.association import (
     Association,
     association,
     init_assocs,
