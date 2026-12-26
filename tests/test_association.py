@@ -160,14 +160,14 @@ class AssociationTest(TestBase):
 
     def test_delete_before_association_is_flushed(self):
         ww.employees << amol
-        ww.ceo = dp
+        ww.ceo = jarah
         ww.delete()
         self.session.flush()
 
         self.assertEqual(0, Association.count)
 
         # only ceo cascades
-        self.assertEqual([ amol, jarah ], Employee.all)
+        self.assertEqual([ dp, amol ], Employee.all)
 
 
     def test_associate_before_target_has_id(self):
