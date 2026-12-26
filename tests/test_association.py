@@ -158,6 +158,18 @@ class AssociationTest(TestBase):
         self.assertEqual(0, Laptop.count)
 
 
+    def test_delete_before_association_is_flushed(self):
+        ww.employees << amol
+        ww.ceo = dp
+        ww.delete()
+        self.session.flush()
+
+        self.assertEqual(0, Association.count)
+
+        # only ceo cascades
+        self.assertEqual([ amol, jarah ], Employee.all)
+
+
     def test_associate_before_target_has_id(self):
         # a saved-but-unflushed target can be associated; its id resolves
         mbp = Laptop(name='mbp').save()
