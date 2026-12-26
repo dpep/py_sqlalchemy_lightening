@@ -30,6 +30,18 @@ class Laptop(BaseModel):
     name = Column(String)
 
 
+class Badge(BaseModel):
+    active = Column(Boolean, default=True)
+
+    def delete(self):
+        self.active = False
+
+
+class Visitor(BaseModel):
+    badge = association('Badge', uselist=False, cascade='delete-orphan')
+    keys = association('Badge', cascade='delete-orphan')
+
+
 class AssociationTest(TestBase):
     def seed(self):
         global ww, dp, amol, jarah, eng
@@ -171,15 +183,41 @@ class AssociationTest(TestBase):
 
 
     def test_associate_before_target_has_id(self):
-        # a saved-but-unflushed target can be associated; its id resolves
-        mbp = Laptop(name='mbp').save()
-        self.assertIsNone(mbp.id)
+        # an unflushed target can be associated; its id resolves
+        mbp = Laptop(name='mbp')
+        self.session.add(mbp)
 
         jarah.laptop = mbp
         self.session.flush()
 
         self.assertEqual(mbp.id, Association.all[-1].to_id)
         self.assertEqual(mbp, jarah.laptop)
+
+
+    def test_associate_during_flush(self):
+        ww.ceo = dp
+        self.session.flush()
+
+        @event.listens_for(self.session, 'before_flush', once=True)
+        def replace_ceo(*args):
+            ww.ceo = amol
+
+        jarah.name = 'Jarah'
+        self.session.commit()
+
+        self.assertEqual(amol, ww.ceo)
+        self.assertEqual([ amol, jarah ], Employee.all)
+
+
+    def test_orphans_use_custom_delete(self):
+        badge, key = Badge().save(), Badge().save()
+        visitor = Visitor(badge=badge, keys=[ key ]).save()
+
+        visitor.badge = None
+        visitor.keys.remove(key)
+        self.session.commit()
+
+        self.assertEqual([ False, False ], Badge.all.pluck('active'))
 
 
     def test_associate_persists_unsaved_object(self):

@@ -263,13 +263,16 @@ class AssociationBase(LighteningBase):
                     session.add(obj)
             session.flush()
 
-        return cls(
+        assoc = cls(
             assoc_type=assoc_type,
             from_id=from_.id,
             from_type=from_.__class__.__name__,
             to_id=to.id,
             to_type=to.__class__.__name__,
-        ).save()
+        )
+        # stage only; the caller decides when to flush
+        cls.query.session.add(assoc)
+        return assoc
 
 
     @classmethod

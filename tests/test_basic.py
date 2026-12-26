@@ -3,7 +3,7 @@
 import unittest
 import uuid
 
-from sqlalchemy import Column, String, Uuid
+from sqlalchemy import Column, String, Uuid, event
 from sqlalchemy.orm.query import Query
 
 from tests.support import BaseModel, TestBase
@@ -224,6 +224,38 @@ class BasicTest(TestBase):
 
     def test_count(self):
         self.assertEqual(2, Person.count)
+
+
+    def test_save(self):
+        mara = Person(name='mara')
+        self.assertIs(mara, mara.save())
+        self.assertIsNotNone(mara.id)
+
+        # written, but not committed
+        self.session.rollback()
+        self.assertEqual([ dp, jp ], Person.all)
+
+
+    def test_delete_flushes(self):
+        dp.delete()
+        self.assertNotIn(dp, self.session)
+
+        self.session.rollback()
+        self.assertEqual([ dp, jp ], Person.all)
+
+
+    def test_save_and_delete_during_flush(self):
+        mara = Person(name='mara')
+
+        @event.listens_for(self.session, 'before_flush', once=True)
+        def replace_josh(*args):
+            mara.save()
+            jp.delete()
+
+        dp.name = 'Daniel'
+        self.session.commit()
+
+        self.assertEqual([ 'Daniel', 'mara' ], Person.all.pluck('name'))
 
 
     def test_delete(self):

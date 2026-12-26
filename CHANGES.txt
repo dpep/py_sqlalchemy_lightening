@@ -1,3 +1,5 @@
+Unreleased
+    BREAKING CHANGE: save() and delete() now flush, so ids are available immediately.  set required fields before calling save().  to defer, use session.add() / session.delete().  committing is still up to you
 v0.7.2, 2026-12-25
     fix deleting an object whose associations haven't been flushed
     get() with a list preserves order
