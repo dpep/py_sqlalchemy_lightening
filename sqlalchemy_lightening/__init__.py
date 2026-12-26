@@ -123,9 +123,20 @@ class LighteningBase(object):
 
 
   def save(self):
+    '''write to the database, within the current transaction'''
     self.query.session.add(self)
+    self._flush()
     return self
 
 
   def delete(self):
+    '''delete from the database, within the current transaction'''
     self.query.session.delete(self)
+    self._flush()
+
+
+  def _flush(self):
+    session = self.query.session
+    # flushes can't nest, eg. when called from a before_flush hook
+    if not session._flushing:
+      session.flush()
