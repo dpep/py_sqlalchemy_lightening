@@ -71,7 +71,11 @@ def _cascade_deletes(session, flush_context, instances):
                         session.delete(target)
                         worklist.append(target)
 
-                session.delete(assoc)
+                if assoc in session.new:
+                    # not yet written, so there's nothing to delete
+                    session.expunge(assoc)
+                else:
+                    session.delete(assoc)
 
 
 def _associations_from(session, assoc_type, obj):

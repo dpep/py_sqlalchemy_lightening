@@ -1,3 +1,5 @@
+Unreleased
+    fix deleting an object whose associations haven't been flushed
 v0.7.1, 2026-12-25
     fix get() with a UUID
 v0.7.0, 2026-06-14
