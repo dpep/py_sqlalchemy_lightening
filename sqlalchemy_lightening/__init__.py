@@ -85,7 +85,7 @@ class LighteningBase(object):
       eg.  Person.get(1)
            Person.get([1, 2])
 
-    With a list, missing ids are skipped and order isn't guaranteed.
+    With a list, records are in the order given and missing ids are skipped.
     """
     assert 1 == len(cls.__table__.primary_key), "compound primary keys not yet supported"
     id_column = list(cls.__table__.primary_key)[0]
@@ -99,6 +99,11 @@ class LighteningBase(object):
       # eg. get([1, 2, 3])
       ids = list(map(type_cast, id_or_ids))
       res = cls.where(**{ id_column.name : ids }).all()
+
+      # the database may match ids that python considers different,
+      # eg. case insensitive strings.  those go last.
+      position = { id: i for i, id in enumerate(dict.fromkeys(ids)) }
+      res.sort(key=lambda obj: position.get(getattr(obj, id_column.name), len(ids)))
     else:
       # use standard SQLAlchemy
       res = cls.query.session.get(cls, type_cast(id_or_ids))
