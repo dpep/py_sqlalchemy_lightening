@@ -89,7 +89,9 @@ class LighteningBase(object):
     id_column = list(cls.__table__.primary_key)[0]
 
     # type cast
-    type_cast = id_column.type.python_type
+    id_type = id_column.type.python_type
+    # some types can't be cast to themselves, eg. UUID
+    type_cast = lambda id: id if isinstance(id, id_type) else id_type(id)
 
     if isinstance(id_or_ids, (list, set, KeysView, ValuesView)):
       # eg. get([1, 2, 3])

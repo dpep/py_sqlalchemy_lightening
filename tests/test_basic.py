@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 
 import unittest
+import uuid
 
-from sqlalchemy import Column, String
+from sqlalchemy import Column, String, Uuid
 from sqlalchemy.orm.query import Query
 
 from tests.support import BaseModel, TestBase
@@ -10,6 +11,10 @@ from tests.support import BaseModel, TestBase
 
 class Person(BaseModel):
     name = Column(String)
+
+
+class Device(BaseModel):
+    id = Column(Uuid, primary_key=True, default=uuid.uuid4)
 
 
 
@@ -89,6 +94,15 @@ class BasicTest(TestBase):
         self.assertEqual(dp, Person.get(1))
         self.assertEqual(dp, Person.get('1'))
         self.assertEqual([ dp, jp ], Person.get([ '1', '2' ]))
+
+
+    def test_get_uuid(self):
+        device = Device().save()
+        self.session.flush()
+
+        self.assertEqual(device, Device.get(device.id))
+        self.assertEqual(device, Device.get(str(device.id)))
+        self.assertEqual([ device ], Device.get([ device.id ]))
 
 
     def test_get_errors(self):
