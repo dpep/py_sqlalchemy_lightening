@@ -1,3 +1,5 @@
+Unreleased
+    fix get() with a UUID
 v0.7.0, 2026-06-14
     SQLAlchemy 2.0 support
     deleting a parent now cascades through its associations (recursively)
