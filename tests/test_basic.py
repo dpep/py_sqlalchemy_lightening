@@ -90,6 +90,14 @@ class BasicTest(TestBase):
         )
 
 
+    def test_multiget_order(self):
+        self.assertEqual([ jp, dp ], Person.get([ 2, 1 ]))
+        self.assertEqual([ jp, dp ], Person.get([ '2', '1' ]))
+
+        # missing ids are skipped, and repeats keep their first position
+        self.assertEqual([ jp, dp ], Person.get([ 2, 99, 1, 2 ]))
+
+
     def test_get_typecast(self):
         self.assertEqual(dp, Person.get(1))
         self.assertEqual(dp, Person.get('1'))
