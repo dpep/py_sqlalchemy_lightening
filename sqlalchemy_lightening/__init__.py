@@ -84,6 +84,8 @@ class LighteningBase(object):
     Get a record or records based on it's id
       eg.  Person.get(1)
            Person.get([1, 2])
+
+    With a list, missing ids are skipped and order isn't guaranteed.
     """
     assert 1 == len(cls.__table__.primary_key), "compound primary keys not yet supported"
     id_column = list(cls.__table__.primary_key)[0]
